@@ -7,6 +7,10 @@
 This web application shows you how to program a simple shopping cart in React with a Java backend, using Pusher to add
 realtime features. Follow the tutorial [here](https://pusher.com/tutorials/shopping-cart-java-react/).
 
+## Screenshot
+
+![Shopping cart home page](img/home.png)
+
 ## Tech Stack
 
 - Java 25
