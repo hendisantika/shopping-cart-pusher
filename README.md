@@ -35,17 +35,18 @@ realtime features. Follow the tutorial [here](https://pusher.com/tutorials/shopp
     cd shopping-cart-pusher
     ```
 
-2. Configure your Pusher app credentials. They are read from `src/main/resources/application.properties`:
+2. Configure your Pusher app credentials. `src/main/resources/application.properties` reads them from environment
+   variables and ships **no default credentials**:
 
     ```properties
-    pusher.app-id=${PUSHER_APP_ID:...}
-    pusher.key=${PUSHER_KEY:...}
-    pusher.secret=${PUSHER_SECRET:...}
+    pusher.app-id=${PUSHER_APP_ID:}
+    pusher.key=${PUSHER_KEY:}
+    pusher.secret=${PUSHER_SECRET:}
     pusher.cluster=${PUSHER_CLUSTER:eu}
     pusher.channel=${PUSHER_CHANNEL:shopping-cart}
     ```
 
-   Prefer environment variables over editing the file so secrets stay out of git:
+   Export them before starting the app. The app fails fast at startup (`must not be blank`) if any credential is missing:
 
     ```shell
     export PUSHER_APP_ID=your-app-id
