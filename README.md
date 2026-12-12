@@ -35,9 +35,24 @@ realtime features. Follow the tutorial [here](https://pusher.com/tutorials/shopp
     cd shopping-cart-pusher
     ```
 
-2. Replace the credentials in
-   `src/main/java/id/my/hendisantika/shoppingcartpusher/constants/PusherConstants.java`
-   (`PUSHER_APP_ID`, `PUSHER_APP_KEY`, `PUSHER_APP_SECRET`, `PUSHER_CLUSTER_KEY`) with your own Pusher app values.
+2. Configure your Pusher app credentials. They are read from `src/main/resources/application.properties`:
+
+    ```properties
+    pusher.app-id=${PUSHER_APP_ID:...}
+    pusher.key=${PUSHER_KEY:...}
+    pusher.secret=${PUSHER_SECRET:...}
+    pusher.cluster=${PUSHER_CLUSTER:eu}
+    pusher.channel=${PUSHER_CHANNEL:shopping-cart}
+    ```
+
+   Prefer environment variables over editing the file so secrets stay out of git:
+
+    ```shell
+    export PUSHER_APP_ID=your-app-id
+    export PUSHER_KEY=your-key
+    export PUSHER_SECRET=your-secret
+    export PUSHER_CLUSTER=your-cluster
+    ```
 
 3. Run the application (or run `ShoppingCartPusherApplication` from your IDE):
 
